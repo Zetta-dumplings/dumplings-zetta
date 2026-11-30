@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dumplings Zetta</title>
+<style>
+:root {
+--bg: #e9f5fb;
+--card: #ffffff;
+--ink: #1e2923;
+--muted: #58695e;
+--accent: #2c6e49;
+--accent-ink: #ffffff;
+--accent-soft: #e6f4ec;
+--border: #cde2d6;
+--danger: #b03a2e;
+--danger-soft: #fdecea;
+--meadow: #76b947;
+--meadow-dark: #4c8c2b;
+}
+
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+background: linear-gradient(180deg, #cfeefc 0%, #eaf7fd 58%, #dff2d8 100%);
+color: var(--ink);
+line-height: 1.45;
+padding-bottom: 130px;
+min-height: 100vh;
+position: relative;
+overflow-x: hidden;
+}
+
+/* Тематические фоновые слои по вкладкам */
+.theme-bg-layer {
+position: fixed;
+inset: 0 0 88px 0;
+pointer-events: none;
+z-index: 0;
+opacity: 0.24;
+transition: background-image 0.25s ease;
+}
+
+body[data-active-tab="pelmeni"] .theme-bg-layer {
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M25 62 C25 42, 42 30, 58 34 C72 30, 88 42, 88 62 C88 76, 72 84, 56.5 84 C41 84, 25 76, 25 62 Z' fill='%23f5e4c3' stroke='%239c7a4c' stroke-width='2.5'/%3E%3Cpath d='M35 42 L39 48 M46 37 L49 44 M57 35 L57 43 M68 37 L65 44 M78 42 L74 48' stroke='%239c7a4c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+background-size: 120px 120px;
+}
+
+body[data-active-tab="vareniki"] .theme-bg-layer {
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M24 68 C26 40, 52 26, 86 34 C82 64, 62 84, 24 68 Z' fill='%23fff3d6' stroke='%23b58338' stroke-width='2.5'/%3E%3Cpath d='M28 65 C46 54, 66 44, 83 36' fill='none' stroke='%23b58338' stroke-width='2.2' stroke-dasharray='4 3'/%3E%3C/svg%3E");
+background-size: 120px 120px;
+}
+
+body[data-active-tab="about"] .theme-bg-layer {
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Ccircle cx='35' cy='35' r='10' fill='%23a3d977'/%3E%3Cpath d='M35 45 L35 75 M35 58 L24 50 M35 64 L46 56' stroke='%234c8c2b' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='85' cy='80' r='8' fill='%23cbe896'/%3E%3C/svg%3E");
+background-size: 120px 120px;
+}
+
+body[data-active-tab="reviews"] .theme-bg-layer {
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 76 C42 62, 32 50, 32 39 C32 31, 38 26, 46 26 C52 26, 57 29, 60 34 C63 29, 68 26, 74 26 C82 26, 88 31, 88 39 C88 50, 78 62, 60 76 Z' fill='%23f7c5c5' stroke='%23c46b6b' stroke-width='2'/%3E%3C/svg%3E");
+background-size: 120px 120px;
+}
+
+/* Небо, птички и луг с коровками */
+.sky-birds {
+position: fixed;
+top: 14px;
+left: 0;
+right: 0;
+height: 90px;
+pointer-events: none;
+z-index: 1;
+overflow: hidden;
+}
+
+.bird {
+position: absolute;
+width: 26px;
+height: 14px;
+animation: flyBird linear infinite;
+}
+
+.bird-1 {
+top: 12px;
+left: -40px;
+animation-duration: 24s;
+}
+
+.bird-2 {
+top: 34px;
+left: -80px;
+animation-duration: 30s;
+animation-delay: -9s;
+transform: scale(0.82);
+}
+
+.bird-3 {
+top: 18px;
+left: -60px;
+animation-duration: 27s;
+animation-delay: -16s;
+transform: scale(0.9);
+}
+
+@keyframes flyBird {
+0% { transform: translateX(-60px) translateY(0); }
+50% { transform: translateX(52vw) translateY(-6px); }
+100% { transform: translateX(110vw) translateY(2px); }
+}
+
+.eco-meadow {
+position: fixed;
+left: 0;
+right: 0;
+bottom: 58px;
+height: 54px;
+background: linear-gradient(180deg, #8ed156 0%, #5ea832 100%);
+border-top: 2px solid #4c8c2b;
+z-index: 5;
+pointer-events: none;
+display: flex;
+align-items: flex-end;
+justify-content: space-around;
+padding: 0 12%;
+}
+
+.cow {
+width: 54px;
+height: 36px;
+margin-bottom: 6px;
+animation: graze 4.5s ease-in-out infinite;
+}
+
+.cow:nth-child(2) {
+animation-delay: -2.2s;
+transform: scaleX(-1);
+}
+
+@keyframes graze {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(3px); }
+}
+
+.container {
+max-width: 860px;
+margin: 0 auto;
+padding: 24px 16px 40px;
+position: relative;
+z-index: 2;
+}
+
+header {
+text-align: center;
+background: rgba(255, 255, 255, 0.94);
+border: 1px solid var(--border);
+border-radius: 20px;
+padding: 24px 18px;
+margin-bottom: 18px;
+box-shadow: 0 8px 24px rgba(44, 110, 73, 0.08);
+}
+
+.logo-wrap {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 64px;
+height: 64px;
+border-radius: 50%;
+background: var(--accent-soft);
+color: var(--accent);
+font-weight: 700;
+font-size: 24px;
+margin-bottom: 10px;
+border: 2px solid #b9dac7;
+}
+
+h1 {
+margin: 0 0 6px;
+font-size: 28px;
+letter-spacing: 0.2px;
+}
+
+.subtitle {
+margin: 0;
+color: var(--muted);
+font-size: 15px;
+}
+
+.tabs {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+margin-bottom: 18px;
+}
+
+.tab-btn {
+flex: 1 1 auto;
+min-width: 140px;
+padding: 11px 14px;
+border-radius: 12px;
+border: 1px solid var(--border);
+background: rgba(255, 255, 255, 0.92);
+color: var(--ink);
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.tab-btn.active {
+background: var(--accent);
+color: var(--accent-ink);
+border-color: var(--accent);
+}
+
+.panel {
+display: none;
+}
+
+.panel.active {
+display: block;
+}
+
+.summary-strip {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 10px;
+background: rgba(230, 244, 236, 0.95);
+border: 1px solid #b9dac7;
+border-radius: 14px;
+padding: 12px 16px;
+margin-bottom: 14px;
+font-size: 14px;
+font-weight: 600;
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+gap: 14px;
+}
+
+.item-card {
+background: rgba(255, 255, 255, 0.96);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 16px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 12px;
+box-shadow: 0 4px 14px rgba(30, 41, 35, 0.05);
+}
+
+.item-title {
+margin: 0 0 4px;
+font-size: 17px;
+font-weight: 700;
+}
+
+.item-desc {
+margin: 0;
+font-size: 13px;
+color: var(--muted);
+}
+
+.pack-list {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.pack-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+background: #f4f9f5;
+padding: 8px 10px;
+border-radius: 10px;
+font-size: 13px;
+border: 1px solid #e1efe6;
+}
+
+.pack-meta {
+font-weight: 600;
+}
+
+.pack-actions {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+button {
+font-family: inherit;
+cursor: pointer;
+}
+
+.btn-mini {
+border: 1px solid var(--border);
+background: var(--card);
+color: var(--ink);
+border-radius: 8px;
+padding: 5px 9px;
+font-size: 13px;
+font-weight: 600;
+}
+
+.btn-add {
+background: var(--accent);
+color: var(--accent-ink);
+border-color: var(--accent);
+}
+
+.btn-remove {
+background: var(--danger-soft);
+color: var(--danger);
+border-color: #ebc5c0;
+width: 100%;
+padding: 7px 10px;
+border-radius: 9px;
+font-size: 12px;
+font-weight: 600;
+}
+
+.selected-box {
+border-top: 1px solid var(--border);
+padding-top: 10px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+font-size: 13px;
+}
+
+.selected-line {
+display: flex;
+justify-content: space-between;
+font-weight: 600;
+}
+
+.info-card, .review-card {
+background: rgba(255, 255, 255, 0.96);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 18px;
+margin-bottom: 14px;
+}
+
+.info-card h2, .review-card h2 {
+margin: 0 0 8px;
+font-size: 18px;
+}
+
+.cart-bar {
+position: fixed;
+left: 0;
+right: 0;
+bottom: 0;
+background: var(--card);
+border-top: 1px solid var(--border);
+padding: 12px 16px;
+z-index: 20;
+}
+
+.cart-bar-inner {
+max-width: 860px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.cart-summary {
+font-size: 14px;
+font-weight: 700;
+}
+
+.cart-sub {
+font-size: 12px;
+color: var(--muted);
+font-weight: 500;
+}
+
+.btn-primary {
+background: var(--accent);
+color: var(--accent-ink);
+border: none;
+border-radius: 12px;
+padding: 11px 16px;
+font-size: 14px;
+font-weight: 700;
+}
+
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.45);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 40;
+}
+
+.modal-backdrop.open {
+display: flex;
+}
+
+.modal {
+background: var(--card);
+border-radius: 18px;
+max-width: 520px;
+width: 100%;
+max-height: 88vh;
+overflow-y: auto;
+padding: 20px;
+border: 1px solid var(--border);
+}
+
+.modal-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 12px;
+}
+
+.modal-head h3 {
+margin: 0;
+font-size: 19px;
+}
+
+.cart-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+padding: 10px 0;
+border-bottom: 1px solid var(--border);
+font-size: 14px;
+}
+
+.cart-controls {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.modal-footer {
+margin-top: 16px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.row-actions {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.btn-secondary {
+background: #f4f9f5;
+color: var(--ink);
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 9px 12px;
+font-size: 13px;
+font-weight: 600;
+}
+
+.btn-delete-review {
+background: var(--danger-soft);
+color: var(--danger);
+border: 1px solid #ebc5c0;
+border-radius: 8px;
+padding: 4px 8px;
+font-size: 12px;
+font-weight: 600;
+}
+
+input, textarea {
+width: 100%;
+padding: 9px 11px;
+border-radius: 10px;
+border: 1px solid var(--border);
+font-family: inherit;
+font-size: 14px;
+margin-top: 6px;
+margin-bottom: 10px;
+}
+
+.review-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+margin-bottom: 4px;
+}
+
+.review-item {
+padding: 10px 0;
+border-bottom: 1px solid var(--border);
+font-size: 14px;
+}
+
+.review-item:last-child {
+border-bottom: none;
+}
+
+.muted {
+color: var(--muted);
+font-size: 13px;
+}
+
+.status-ok {
+color: var(--accent);
+font-weight: 600;
+}
+
+.status-err {
+color: var(--danger);
+font-weight: 600;
+}
+</style>
+</head>
+<body data-active-tab="pelmeni">
+<div class="theme-bg-layer" aria-hidden="true"></div>
+
+<div class="sky-birds" aria-hidden="true">
+<svg class="bird bird-1" viewBox="0 0 32 16" fill="none">
+<path d="M2 10 Q9 2 16 9 Q23 2 30 10" stroke="#2c4c3b" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+<svg class="bird bird-2" viewBox="0 0 32 16" fill="none">
+<path d="M2 10 Q9 2 16 9 Q23 2 30 10" stroke="#2c4c3b" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+<svg class="bird bird-3" viewBox="0 0 32 16" fill="none">
+<path d="M2 10 Q9 2 16 9 Q23 2 30 10" stroke="#2c4c3b" stroke-width="2.2" stroke-linecap="round"/>
+</svg>
+</div>
+
+<div class="container">
+<header>
+<div class="logo-wrap" aria-hidden="true">DZ</div>
+<h1>Dumplings Zetta</h1>
+<p class="subtitle">натуральные замороженные пельмени, вареники и полуфабрикаты</p>
+</header>
+
+<nav class="tabs" aria-label="Разделы витрины">
+<button class="tab-btn active" data-tab="pelmeni">Пельмени</button>
+<button class="tab-btn" data-tab="vareniki">Вареники</button>
+<button class="tab-btn" data-tab="about">О продукте и доставка</button>
+<button class="tab-btn" data-tab="reviews">Отзывы</button>
+</nav>
+
+<section id="pelmeni" class="panel active">
+<div class="summary-strip" id="pelmeni-summary"></div>
+<div class="grid" id="pelmeni-grid"></div>
+</section>
+
+<section id="vareniki" class="panel">
+<div class="summary-strip" id="vareniki-summary"></div>
+<div class="grid" id="vareniki-grid"></div>
+</section>
+
+<section id="about" class="panel">
+<div class="info-card">
+<h2>О продукте</h2>
+<p>Замороженные пельмени и вареники Dumplings Zetta готовятся из понятных ингредиентов и замораживаются для удобного хранения дома.</p>
+<p class="muted">Фасовка пельменей: 500 г и 1 кг. Фасовка вареников: 200 г и 500 г.</p>
+</div>
+<div class="info-card">
+<h2>Оформление и доставка</h2>
+<p>Соберите заказ в витрине и отправьте сообщение напрямую в Telegram менеджера <strong>@Kazupova</strong> — детали доставки и времени передачи согласуются в переписке.</p>
+</div>
+</section>
+
+<section id="reviews" class="panel">
+<div class="review-card">
+<h2>Отзывы покупателей</h2>
+<div id="reviews-list"></div>
+</div>
+
+<div class="review-card">
+<h2>Регистрация и отзыв</h2>
+<p class="muted">Оставить отзыв можно после регистрации профиля покупателя в форме ниже. Удаление отзывов доступно по PIN-коду модератора.</p>
+<label>Ваше имя (регистрация покупателя)
+<input type="text" id="review-author" placeholder="Например, Анна" />
+</label>
+<label>Контакт или ник / город (для профиля покупателя)
+<input type="text" id="review-reg-meta" placeholder="Например, @anna или Пномпень" />
+</label>
+<label>Текст отзыва
+<textarea id="review-text" rows="3" placeholder="Поделитесь впечатлением о заказе"></textarea>
+</label>
+<button class="btn-secondary" id="add-review-btn">Зарегистрироваться и опубликовать отзыв</button>
+<p class="muted" id="review-status"></p>
+</div>
+</section>
+</div>
+
+<div class="eco-meadow" aria-hidden="true">
+<svg class="cow" viewBox="0 0 64 42" fill="none">
+<rect x="12" y="14" width="32" height="18" rx="7" fill="#ffffff" stroke="#2d3436" stroke-width="2"/>
+<circle cx="23" cy="21" r="4.5" fill="#2d3436"/>
+<circle cx="35" cy="25" r="5" fill="#2d3436"/>
+<circle cx="48" cy="14" r="8" fill="#ffffff" stroke="#2d3436" stroke-width="2"/>
+<circle cx="51" cy="12" r="1.4" fill="#2d3436"/>
+<path d="M44 8 L42 3 M51 7 L53 3" stroke="#d4a373" stroke-width="2" stroke-linecap="round"/>
+<rect x="16" y="32" width="4" height="8" rx="1.5" fill="#ffffff" stroke="#2d3436" stroke-width="1.8"/>
+<rect x="36" y="32" width="4" height="8" rx="1.5" fill="#ffffff" stroke="#2d3436" stroke-width="1.8"/>
+<path d="M12 18 Q5 16 6 25" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<svg class="cow" viewBox="0 0 64 42" fill="none">
+<rect x="12" y="14" width="32" height="18" rx="7" fill="#ffffff" stroke="#2d3436" stroke-width="2"/>
+<circle cx="25" cy="23" r="5" fill="#2d3436"/>
+<circle cx="48" cy="14" r="8" fill="#ffffff" stroke="#2d3436" stroke-width="2"/>
+<circle cx="51" cy="12" r="1.4" fill="#2d3436"/>
+<path d="M44 8 L42 3 M51 7 L53 3" stroke="#d4a373" stroke-width="2" stroke-linecap="round"/>
+<rect x="16" y="32" width="4" height="8" rx="1.5" fill="#ffffff" stroke="#2d3436" stroke-width="1.8"/>
+<rect x="36" y="32" width="4" height="8" rx="1.5" fill="#ffffff" stroke="#2d3436" stroke-width="1.8"/>
+<path d="M12 18 Q5 16 6 25" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</div>
+
+<div class="cart-bar">
+<div class="cart-bar-inner">
+<div>
+<div class="cart-summary" id="bar-total">Итого: 0.00 $</div>
+<div class="cart-sub" id="bar-weight">Общий вес: 0 г</div>
+</div>
+<button class="btn-primary" id="open-cart-btn">Мой заказ</button>
+</div>
+</div>
+
+<div class="modal-backdrop" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+<div class="modal">
+<div class="modal-head">
+<h3 id="cart-title">Мой заказ</h3>
+<button class="btn-mini" id="close-cart-btn">Закрыть</button>
+</div>
+<div id="cart-items"></div>
+<div class="modal-footer">
+<div id="modal-totals"></div>
+<div class="row-actions">
+<button class="btn-secondary" id="clear-cart-btn">Очистить</button>
+<a class="btn-primary" id="tg-order-link" href="https://t.me/Kazupova" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center;">Отправить в Telegram (@Kazupova)</a>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const TELEGRAM_HANDLE = "Kazupova";
+const MODERATOR_DELETE_PIN = "2026";
+
+const PELMENI = [
+{
+id: "pel-chicken-spinach",
+name: "Курица + шпинат",
+desc: "Начинка из куриного мяса и шпината",
+packs: [
+{ grams: 500, label: "500 г", price: 7.5 },
+{ grams: 1000, label: "1 кг", price: 14.0 }
+]
+},
+{
+id: "pel-tilapia-shrimp",
+name: "Тилапия + креветка",
+desc: "Нежное филе тилапии и креветки",
+packs: [
+{ grams: 500, label: "500 г", price: 8.5 },
+{ grams: 1000, label: "1 кг", price: 16.0 }
+]
+},
+{
+id: "pel-tuna-shrimp",
+name: "Тунец + креветка",
+desc: "Сочный тунец с креветкой",
+packs: [
+{ grams: 500, label: "500 г", price: 9.0 },
+{ grams: 1000, label: "1 кг", price: 17.0 }
+]
+}
+];
+
+const VARENIKI = [
+{
+id: "var-cottage-strawberry",
+name: "Творог + клубника",
+desc: "Сладкие вареники с творогом и клубникой",
+packs: [
+{ grams: 200, label: "200 г", price: 3.4 },
+{ grams: 500, label: "500 г", price: 8.5 }
+]
+},
+{
+id: "var-cottage-blueberry",
+name: "Творог + голубика",
+desc: "Нежный творог с ягодами голубики",
+packs: [
+{ grams: 200, label: "200 г", price: 3.6 },
+{ grams: 500, label: "500 г", price: 8.8 }
+]
+},
+{
+id: "var-cottage-peach",
+name: "Творог + персик",
+desc: "Творожная начинка с кусочками персика",
+packs: [
+{ grams: 200, label: "200 г", price: 3.5 },
+{ grams: 500, label: "500 г", price: 8.6 }
+]
+},
+{
+id: "var-bounty",
+name: "Баунти (творог + кокос)",
+desc: "Творог, кокосовая стружка, ваниль и стевия без сахара",
+packs: [
+{ grams: 200, label: "200 г", price: 3.8 },
+{ grams: 500, label: "500 г", price: 9.2 }
+]
+}
+];
+
+const INITIAL_REVIEWS = [
+{
+id: "rev-1",
+author: "Мария",
+meta: "Покупатель",
+text: "Очень аккуратная лепка, начинки много, при варке не разваливаются."
+},
+{
+id: "rev-2",
+author: "Алексей",
+meta: "Покупатель",
+text: "Удобно заказывать через Telegram, всё свежее и вкусное."
+}
+];
+
+const cart = new Map();
+let reviews = [...INITIAL_REVIEWS];
+
+function getAllCatalogItems() {
+const result = [];
+for (const item of PELMENI) {
+for (const pack of item.packs) {
+result.push({
+key: `${item.id}__${pack.grams}`,
+category: "Пельмени",
+productId: item.id,
+name: item.name,
+grams: pack.grams,
+packLabel: pack.label,
+price: pack.price
+});
+}
+}
+for (const item of VARENIKI) {
+for (const pack of item.packs) {
+result.push({
+key: `${item.id}__${pack.grams}`,
+category: "Вареники",
+productId: item.id,
+name: item.name,
+grams: pack.grams,
+packLabel: pack.label,
+price: pack.price
+});
+}
+}
+return result;
+}
+
+const CATALOG_BY_KEY = new Map(getAllCatalogItems().map((x) => [x.key, x]));
+
+function changeQty(key, delta) {
+const current = cart.get(key) || 0;
+const next = Math.max(0, current + delta);
+if (next === 0) {
+cart.delete(key);
+} else {
+cart.set(key, next);
+}
+renderAll();
+}
+
+function removeProductFromCart(productId) {
+for (const [key, item] of CATALOG_BY_KEY.entries()) {
+if (item.productId === productId) {
+cart.delete(key);
+}
+}
+renderAll();
+}
+
+function getCategoryStats(items) {
+let totalGrams = 0;
+let totalPrice = 0;
+let totalPacks = 0;
+for (const item of items) {
+for (const pack of item.packs) {
+const qty = cart.get(`${item.id}__${pack.grams}`) || 0;
+totalPacks += qty;
+totalGrams += qty * pack.grams;
+totalPrice += qty * pack.price;
+}
+}
+return { totalPacks, totalGrams, totalPrice };
+}
+
+function formatWeight(grams) {
+if (grams >= 1000) {
+const kg = (grams / 1000).toFixed(2).replace(/\.?0+$/, "");
+return `${kg} кг (${grams} г)`;
+}
+return `${grams} г`;
+}
+
+function renderProductGrid(containerId, summaryId, items, categoryTitle) {
+const grid = document.getElementById(containerId);
+const summary = document.getElementById(summaryId);
+const stats = getCategoryStats(items);
+
+summary.innerHTML = `
+<span>${categoryTitle}: выбрано упаковок — ${stats.totalPacks}</span>
+<span>Вес: ${formatWeight(stats.totalGrams)} · Сумма: ${stats.totalPrice.toFixed(2)} $</span>
+`;
+
+grid.innerHTML = items.map((item) => {
+const selectedLines = [];
+let itemGrams = 0;
+let itemSum = 0;
+
+for (const pack of item.packs) {
+const key = `${item.id}__${pack.grams}`;
+const qty = cart.get(key) || 0;
+if (qty > 0) {
+const lineGrams = qty * pack.grams;
+const lineSum = qty * pack.price;
+itemGrams += lineGrams;
+itemSum += lineSum;
+selectedLines.push(`
+<div class="selected-line">
+<span>${pack.label} × ${qty} (${formatWeight(lineGrams)})</span>
+<span>${lineSum.toFixed(2)} $</span>
+</div>
+`);
+}
+}
+
+const packRowsHtml = item.packs.map((pack) => {
+const key = `${item.id}__${pack.grams}`;
+const qty = cart.get(key) || 0;
+return `
+<div class="pack-row">
+<span class="pack-meta">${pack.label} — ${pack.price.toFixed(2)} $</span>
+<div class="pack-actions">
+<button class="btn-mini" data-action="dec" data-key="${key}" aria-label="Уменьшить ${item.name} ${pack.label}">−</button>
+<span>${qty}</span>
+<button class="btn-mini btn-add" data-action="inc" data-key="${key}" aria-label="Добавить ${item.name} ${pack.label}">+</button>
+</div>
+</div>
+`;
+}).join("");
+
+const selectedBoxHtml = selectedLines.length > 0 ? `
+<div class="selected-box">
+${selectedLines.join("")}
+<div class="selected-line">
+<span>Итого по позиции (${formatWeight(itemGrams)}):</span>
+<span>${itemSum.toFixed(2)} $</span>
+</div>
+<button class="btn-remove" data-action="remove-product" data-product-id="${item.id}">Убрать позицию из заказа</button>
+</div>
+` : "";
+
+return `
+<article class="item-card">
+<div>
+<h3 class="item-title">${item.name}</h3>
+<p class="item-desc">${item.desc}</p>
+</div>
+<div class="pack-list">${packRowsHtml}</div>
+${selectedBoxHtml}
+</article>
+`;
+}).join("");
+}
+
+function getCartTotals() {
+let totalGrams = 0;
+let totalPrice = 0;
+let totalCount = 0;
+const lines = [];
+
+for (const [key, qty] of cart.entries()) {
+if (qty <= 0) continue;
+const meta = CATALOG_BY_KEY.get(key);
+if (!meta) continue;
+const lineGrams = qty * meta.grams;
+const linePrice = qty * meta.price;
+totalGrams += lineGrams;
+totalPrice += linePrice;
+totalCount += qty;
+lines.push({ ...meta, qty, lineGrams, linePrice });
+}
+
+return { lines, totalGrams, totalPrice, totalCount };
+}
+
+function buildTelegramMessage(totals) {
+if (totals.lines.length === 0) {
+return `Здравствуйте! Хочу сделать заказ в Dumplings Zetta.`;
+}
+const rows = totals.lines.map(
+(l, idx) => `${idx + 1}. ${l.category}: ${l.name} (${l.packLabel}) × ${l.qty} шт. — ${formatWeight(l.lineGrams)} — ${l.linePrice.toFixed(2)} $`
+);
+return [
+"Здравствуйте! Хочу оформить заказ в Dumplings Zetta:",
+...rows,
+`Общий вес: ${formatWeight(totals.totalGrams)}`,
+`Итого: ${totals.totalPrice.toFixed(2)} $`
+].join("\n");
+}
+
+function renderCart() {
+const totals = getCartTotals();
+document.getElementById("bar-total").textContent = `Итого: ${totals.totalPrice.toFixed(2)} $`;
+document.getElementById("bar-weight").textContent = `Общий вес: ${formatWeight(totals.totalGrams)} · Позиций: ${totals.totalCount}`;
+
+const cartItemsEl = document.getElementById("cart-items");
+const modalTotalsEl = document.getElementById("modal-totals");
+const tgLinkEl = document.getElementById("tg-order-link");
+
+if (totals.lines.length === 0) {
+cartItemsEl.innerHTML = `<p class="muted">Корзина пока пуста. Добавьте пельмени или вареники из меню.</p>`;
+modalTotalsEl.innerHTML = "";
+} else {
+cartItemsEl.innerHTML = totals.lines.map((line) => `
+<div class="cart-item">
+<div>
+<div><strong>${line.name}</strong> (${line.packLabel})</div>
+<div class="muted">${line.category} · ${formatWeight(line.lineGrams)} · ${line.linePrice.toFixed(2)} $</div>
+</div>
+<div class="cart-controls">
+<button class="btn-mini" data-action="dec" data-key="${line.key}">−</button>
+<span>${line.qty}</span>
+<button class="btn-mini btn-add" data-action="inc" data-key="${line.key}">+</button>
+</div>
+</div>
+`).join("");
+
+modalTotalsEl.innerHTML = `
+<div><strong>Общий вес:</strong> ${formatWeight(totals.totalGrams)}</div>
+<div><strong>Итого к оплате:</strong> ${totals.totalPrice.toFixed(2)} $</div>
+`;
+}
+
+const text = buildTelegramMessage(totals);
+tgLinkEl.href = `https://t.me/${TELEGRAM_HANDLE}?text=${encodeURIComponent(text)}`;
+}
+
+function escapeHtml(str) {
+return str
+.replace(/&/g, "&amp;")
+.replace(/</g, "&lt;")
+.replace(/>/g, "&gt;")
+.replace(/"/g, "&quot;");
+}
+
+function renderReviews() {
+const list = document.getElementById("reviews-list");
+if (reviews.length === 0) {
+list.innerHTML = `<p class="muted">Отзывов пока нет.</p>`;
+return;
+}
+list.innerHTML = reviews.map((r) => `
+<div class="review-item">
+<div class="review-top">
+<div>
+<strong>${escapeHtml(r.author)}</strong>
+${r.meta ? `<span class="muted">· ${escapeHtml(r.meta)}</span>` : ""}
+</div>
+<button class="btn-delete-review" data-delete-review="${escapeHtml(r.id)}">Удалить</button>
+</div>
+<div>${escapeHtml(r.text)}</div>
+</div>
+`).join("");
+}
+
+function renderAll() {
+renderProductGrid("pelmeni-grid", "pelmeni-summary", PELMENI, "Пельмени");
+renderProductGrid("vareniki-grid", "vareniki-summary", VARENIKI, "Вареники");
+renderCart();
+renderReviews();
+}
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+btn.addEventListener("click", () => {
+const targetId = btn.dataset.tab;
+document.body.dataset.activeTab = targetId;
+document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+btn.classList.add("active");
+document.getElementById(targetId).classList.add("active");
+});
+});
+
+document.addEventListener("click", (e) => {
+const btn = e.target.closest("button");
+if (!btn) return;
+const action = btn.dataset.action;
+if (action === "inc") {
+changeQty(btn.dataset.key, 1);
+} else if (action === "dec") {
+changeQty(btn.dataset.key, -1);
+} else if (action === "remove-product") {
+removeProductFromCart(btn.dataset.productId);
+} else if (btn.dataset.deleteReview) {
+const pin = prompt("Введите PIN-код модератора для удаления отзыва:");
+const statusEl = document.getElementById("review-status");
+if (pin === MODERATOR_DELETE_PIN) {
+reviews = reviews.filter((item) => item.id !== btn.dataset.deleteReview);
+renderReviews();
+statusEl.textContent = "Отзыв удалён.";
+statusEl.className = "muted status-ok";
+} else if (pin !== null) {
+statusEl.textContent = "Неверный PIN-код модератора.";
+statusEl.className = "muted status-err";
+}
+}
+});
+
+const modal = document.getElementById("cart-modal");
+document.getElementById("open-cart-btn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("close-cart-btn").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", (e) => {
+if (e.target === modal) modal.classList.remove("open");
+});
+
+document.getElementById("clear-cart-btn").addEventListener("click", () => {
+cart.clear();
+renderAll();
+});
+
+document.getElementById("add-review-btn").addEventListener("click", () => {
+const authorInput = document.getElementById("review-author");
+const metaInput = document.getElementById("review-reg-meta");
+const textInput = document.getElementById("review-text");
+const statusEl = document.getElementById("review-status");
+
+const author = authorInput.value.trim();
+const meta = metaInput.value.trim();
+const text = textInput.value.trim();
+
+if (!author || !meta || !text) {
+statusEl.textContent = "Заполните имя, данные регистрации покупателя и текст отзыва.";
+statusEl.className = "muted status-err";
+return;
+}
+
+reviews.unshift({
+id: `rev-${Date.now()}`,
+author,
+meta: `Зарегистрирован · ${meta}`,
+text
+});
+authorInput.value = "";
+metaInput.value = "";
+textInput.value = "";
+statusEl.textContent = "Профиль зарегистрирован, отзыв добавлен.";
+statusEl.className = "muted status-ok";
+renderReviews();
+});
+
+renderAll();
+</script>
+</body>
+</html>
+
+Пн, 30 нояб. 2026 г. в 16:04, Margana Fata <kazupova.twitter@gmail.com>:
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dumplings Zetta</title>
+<style>
+:root {
+--bg: #f7f4ee;
+--card: #ffffff;
+--ink: #1f2421;
+--muted: #616a64;
+--accent: #2c5e4f;
+--accent-ink: #ffffff;
+--accent-soft: #eaf2ef;
+--border: #e3ddd2;
+--danger: #a8382b;
+--danger-soft: #fdf1ef;
+}
+
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+background: var(--bg);
+color: var(--ink);
+line-height: 1.45;
+padding-bottom: 92px;
+}
+
+.container {
+max-width: 860px;
+margin: 0 auto;
+padding: 20px 16px 40px;
+}
+
+header {
+text-align: center;
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 20px;
+padding: 24px 18px;
+margin-bottom: 18px;
+}
+
+.logo-wrap {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 64px;
+height: 64px;
+border-radius: 50%;
+background: var(--accent-soft);
+color: var(--accent);
+font-weight: 700;
+font-size: 24px;
+margin-bottom: 10px;
+border: 1px solid #cfe0da;
+}
+
+h1 {
+margin: 0 0 6px;
+font-size: 28px;
+letter-spacing: 0.2px;
+}
+
+.subtitle {
+margin: 0;
+color: var(--muted);
+font-size: 15px;
+}
+
+.tabs {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+margin-bottom: 18px;
+}
+
+.tab-btn {
+flex: 1 1 auto;
+min-width: 140px;
+padding: 11px 14px;
+border-radius: 12px;
+border: 1px solid var(--border);
+background: var(--card);
+color: var(--ink);
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+}
+
+.tab-btn.active {
+background: var(--accent);
+color: var(--accent-ink);
+border-color: var(--accent);
+}
+
+.panel {
+display: none;
+}
+
+.panel.active {
+display: block;
+}
+
+.summary-strip {
+display: flex;
+justify-content: space-between;
+align-items: center;
+flex-wrap: wrap;
+gap: 10px;
+background: var(--accent-soft);
+border: 1px solid #cfe0da;
+border-radius: 14px;
+padding: 12px 16px;
+margin-bottom: 14px;
+font-size: 14px;
+font-weight: 600;
+}
+
+.grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+gap: 14px;
+}
+
+.item-card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 16px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 12px;
+}
+
+.item-title {
+margin: 0 0 4px;
+font-size: 17px;
+font-weight: 700;
+}
+
+.item-desc {
+margin: 0;
+font-size: 13px;
+color: var(--muted);
+}
+
+.pack-list {
+display: flex;
+flex-direction: column;
+gap: 8px;
+}
+
+.pack-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+background: var(--bg);
+padding: 8px 10px;
+border-radius: 10px;
+font-size: 13px;
+}
+
+.pack-meta {
+font-weight: 600;
+}
+
+.pack-actions {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+button {
+font-family: inherit;
+cursor: pointer;
+}
+
+.btn-mini {
+border: 1px solid var(--border);
+background: var(--card);
+color: var(--ink);
+border-radius: 8px;
+padding: 5px 9px;
+font-size: 13px;
+font-weight: 600;
+}
+
+.btn-add {
+background: var(--accent);
+color: var(--accent-ink);
+border-color: var(--accent);
+}
+
+.btn-remove {
+background: var(--danger-soft);
+color: var(--danger);
+border-color: #ebc5c0;
+width: 100%;
+padding: 7px 10px;
+border-radius: 9px;
+font-size: 12px;
+font-weight: 600;
+}
+
+.selected-box {
+border-top: 1px solid var(--border);
+padding-top: 10px;
+display: flex;
+flex-direction: column;
+gap: 8px;
+font-size: 13px;
+}
+
+.selected-line {
+display: flex;
+justify-content: space-between;
+font-weight: 600;
+}
+
+.info-card, .review-card {
+background: var(--card);
+border: 1px solid var(--border);
+border-radius: 16px;
+padding: 18px;
+margin-bottom: 14px;
+}
+
+.info-card h2, .review-card h2 {
+margin: 0 0 8px;
+font-size: 18px;
+}
+
+.cart-bar {
+position: fixed;
+left: 0;
+right: 0;
+bottom: 0;
+background: var(--card);
+border-top: 1px solid var(--border);
+padding: 12px 16px;
+z-index: 20;
+}
+
+.cart-bar-inner {
+max-width: 860px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+}
+
+.cart-summary {
+font-size: 14px;
+font-weight: 700;
+}
+
+.cart-sub {
+font-size: 12px;
+color: var(--muted);
+font-weight: 500;
+}
+
+.btn-primary {
+background: var(--accent);
+color: var(--accent-ink);
+border: none;
+border-radius: 12px;
+padding: 11px 16px;
+font-size: 14px;
+font-weight: 700;
+}
+
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.45);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 16px;
+z-index: 40;
+}
+
+.modal-backdrop.open {
+display: flex;
+}
+
+.modal {
+background: var(--card);
+border-radius: 18px;
+max-width: 520px;
+width: 100%;
+max-height: 88vh;
+overflow-y: auto;
+padding: 20px;
+border: 1px solid var(--border);
+}
+
+.modal-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 12px;
+}
+
+.modal-head h3 {
+margin: 0;
+font-size: 19px;
+}
+
+.cart-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+padding: 10px 0;
+border-bottom: 1px solid var(--border);
+font-size: 14px;
+}
+
+.cart-controls {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.modal-footer {
+margin-top: 16px;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.row-actions {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.btn-secondary {
+background: var(--bg);
+color: var(--ink);
+border: 1px solid var(--border);
+border-radius: 10px;
+padding: 9px 12px;
+font-size: 13px;
+font-weight: 600;
+}
+
+input, textarea {
+width: 100%;
+padding: 9px 11px;
+border-radius: 10px;
+border: 1px solid var(--border);
+font-family: inherit;
+font-size: 14px;
+margin-top: 6px;
+margin-bottom: 10px;
+}
+
+.review-item {
+padding: 10px 0;
+border-bottom: 1px solid var(--border);
+font-size: 14px;
+}
+
+.review-item:last-child {
+border-bottom: none;
+}
+
+.muted {
+color: var(--muted);
+font-size: 13px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo-wrap" aria-hidden="true">DZ</div>
+<h1>Dumplings Zetta</h1>
+<p class="subtitle">натуральные замороженные пельмени, вареники и полуфабрикаты</p>
+</header>
+
+<nav class="tabs" aria-label="Разделы витрины">
+<button class="tab-btn active" data-tab="pelmeni">Пельмени</button>
+<button class="tab-btn" data-tab="vareniki">Вареники</button>
+<button class="tab-btn" data-tab="about">О продукте и доставка</button>
+<button class="tab-btn" data-tab="reviews">Отзывы</button>
+</nav>
+
+<section id="pelmeni" class="panel active">
+<div class="summary-strip" id="pelmeni-summary"></div>
+<div class="grid" id="pelmeni-grid"></div>
+</section>
+
+<section id="vareniki" class="panel">
+<div class="summary-strip" id="vareniki-summary"></div>
+<div class="grid" id="vareniki-grid"></div>
+</section>
+
+<section id="about" class="panel">
+<div class="info-card">
+<h2>О продукте</h2>
+<p>Замороженные пельмени и вареники Dumplings Zetta готовятся из понятных ингредиентов и замораживаются для удобного хранения дома.</p>
+<p class="muted">Фасовка пельменей: 500 г и 1 кг. Фасовка вареников: 200 г и 500 г.</p>
+</div>
+<div class="info-card">
+<h2>Оформление и доставка</h2>
+<p>Соберите заказ в витрине и отправьте сообщение напрямую в Telegram менеджера <strong>@Kazupova</strong> — детали доставки и времени передачи согласуются в переписке.</p>
+</div>
+</section>
+
+<section id="reviews" class="panel">
+<div class="review-card">
+<h2>Отзывы покупателей</h2>
+<div id="reviews-list"></div>
+</div>
+
+<div class="review-card">
+<h2>Добавить отзыв</h2>
+<label>Ваше имя
+<input type="text" id="review-author" placeholder="Например, Анна" />
+</label>
+<label>Текст отзыва
+<textarea id="review-text" rows="3" placeholder="Поделитесь впечатлением о заказе"></textarea>
+</label>
+<label>PIN-код модератора для публикации
+<input type="password" id="review-pin" placeholder="Введите PIN-код" />
+</label>
+<button class="btn-secondary" id="add-review-btn">Опубликовать отзыв</button>
+<p class="muted" id="review-status"></p>
+</div>
+</section>
+</div>
+
+<div class="cart-bar">
+<div class="cart-bar-inner">
+<div>
+<div class="cart-summary" id="bar-total">Итого: 0.00 $</div>
+<div class="cart-sub" id="bar-weight">Общий вес: 0 г</div>
+</div>
+<button class="btn-primary" id="open-cart-btn">Мой заказ</button>
+</div>
+</div>
+
+<div class="modal-backdrop" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+<div class="modal">
+<div class="modal-head">
+<h3 id="cart-title">Мой заказ</h3>
+<button class="btn-mini" id="close-cart-btn">Закрыть</button>
+</div>
+<div id="cart-items"></div>
+<div class="modal-footer">
+<div id="modal-totals"></div>
+<div class="row-actions">
+<button class="btn-secondary" id="clear-cart-btn">Очистить</button>
+<a class="btn-primary" id="tg-order-link" href="https://t.me/Kazupova" target="_blank" rel="noopener noreferrer" style="text-decoration:none; display:inline-flex; align-items:center;">Отправить в Telegram (@Kazupova)</a>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const TELEGRAM_HANDLE = "Kazupova";
+const REVIEW_PIN = "2026";
+
+const PELMENI = [
+{
+id: "pel-chicken-spinach",
+name: "Курица + шпинат",
+desc: "Начинка из куриного мяса и шпината",
+packs: [
+{ grams: 500, label: "500 г", price: 7.5 },
+{ grams: 1000, label: "1 кг", price: 14.0 }
+]
+},
+{
+id: "pel-chicken-pork",
+name: "Курица + свинина",
+desc: "Сочное сочетание курицы и свинины",
+packs: [
+{ grams: 500, label: "500 г", price: 7.5 },
+{ grams: 1000, label: "1 кг", price: 14.0 }
+]
+},
+{
+id: "pel-chicken-shrimp",
+name: "Курица + креветка",
+desc: "Куриная начинка с добавлением креветок",
+packs: [
+{ grams: 500, label: "500 г", price: 8.5 },
+{ grams: 1000, label: "1 кг", price: 16.0 }
+]
+}
+];
+
+const VARENIKI = [
+"Творог сладкий",
+"Творог + изюм",
+"Вишня",
+"Клубника",
+"Черника",
+"Яблоко + корица",
+"Картофель + грибы",
+"Картофель + укроп",
+"Капуста"
+].map((name, idx) => ({
+id: "var-" + idx,
+name: name,
+desc: "Фасовка 200 г или 500 г",
+packs: [
+{ grams: 200, label: "200 г", price: 3.4 },
+{ grams: 500, label: "500 г", price: 8.5 }
+]
+}));
+
+const ALL_ITEMS = [...PELMENI, ...VARENIKI];
+const cart = {};
+
+const reviews = [
+{ author: "Екатерина", text: "Удобная фасовка, брала курицу со шпинатом и сладкий творог." },
+{ author: "Дмитрий", text: "Заказывал через Telegram, всё быстро согласовали." }
+];
+
+function formatWeight(grams) {
+if (grams >= 1000) {
+const kg = grams / 1000;
+return (Number.isInteger(kg) ? kg.toFixed(0) : kg.toFixed(2).replace(/\.?0+$/, "")) + " кг";
+}
+return grams + " г";
+}
+
+function formatMoney(amount) {
+return amount.toFixed(2) + " $";
+}
+
+function getKey(itemId, grams) {
+return itemId + "__" + grams;
+}
+
+function changeQty(itemId, grams, delta) {
+const key = getKey(itemId, grams);
+const next = (cart[key] || 0) + delta;
+if (next <= 0) {
+delete cart[key];
+} else {
+cart[key] = next;
+}
+renderAll();
+}
+
+function removeItemCompletely(itemId) {
+Object.keys(cart).forEach((key) => {
+if (key.startsWith(itemId + "__")) {
+delete cart[key];
+}
+});
+renderAll();
+}
+
+function getItemTotals(item) {
+let grams = 0;
+let price = 0;
+item.packs.forEach((pack) => {
+const qty = cart[getKey(item.id, pack.grams)] || 0;
+grams += qty * pack.grams;
+price += qty * pack.price;
+});
+return { grams, price };
+}
+
+function getCategoryTotals(items) {
+let grams = 0;
+let price = 0;
+items.forEach((item) => {
+const t = getItemTotals(item);
+grams += t.grams;
+price += t.price;
+});
+return { grams, price };
+}
+
+function renderCategory(items, gridId, summaryId, categoryLabel) {
+const grid = document.getElementById(gridId);
+const summary = document.getElementById(summaryId);
+const catTotals = getCategoryTotals(items);
+
+summary.innerHTML =
+"<span>" + categoryLabel + ": выбрано " + formatWeight(catTotals.grams) + "</span>" +
+"<span>Сумма раздела: " + formatMoney(catTotals.price) + "</span>";
+
+grid.innerHTML = items.map((item) => {
+const itemTotals = getItemTotals(item);
+const packsHtml = item.packs.map((pack) => {
+const qty = cart[getKey(item.id, pack.grams)] || 0;
+return (
+'<div class="pack-row">' +
+'<span class="pack-meta">' + pack.label + " — " + formatMoney(pack.price) + "</span>" +
+'<div class="pack-actions">' +
+(qty > 0
+? '<button class="btn-mini" onclick="changeQty(\'' + item.id + "', " + pack.grams + ', -1)">−</button>' +
+"<span>" + qty + "</span>"
+: "") +
+'<button class="btn-mini btn-add" onclick="changeQty(\'' + item.id + "', " + pack.grams + ', 1)">+ ' + pack.label + "</button>" +
+"</div>" +
+"</div>"
+);
+}).join("");
+
+const selectedHtml = itemTotals.grams > 0
+? '<div class="selected-box">' +
+'<div class="selected-line">' +
+"<span>Вес: " + formatWeight(itemTotals.grams) + "</span>" +
+"<span>" + formatMoney(itemTotals.price) + "</span>" +
+"</div>" +
+'<button class="btn-remove" onclick="removeItemCompletely(\'' + item.id + "')\">Убрать позицию</button>" +
+"</div>"
+: "";
+
+return (
+'<article class="item-card">' +
+"<div>" +
+'<h2 class="item-title">' + item.name + "</h2>" +
+'<p class="item-desc">' + item.desc + "</p>" +
+"</div>" +
+'<div class="pack-list">' + packsHtml + "</div>" +
+selectedHtml +
+"</article>"
+);
+}).join("");
+}
+
+function buildOrderMessage() {
+const lines = ["Здравствуйте! Хочу оформить заказ:"];
+let totalGrams = 0;
+let totalPrice = 0;
+
+ALL_ITEMS.forEach((item) => {
+item.packs.forEach((pack) => {
+const qty = cart[getKey(item.id, pack.grams)] || 0;
+if (qty > 0) {
+const lineGrams = qty * pack.grams;
+const linePrice = qty * pack.price;
+totalGrams += lineGrams;
+totalPrice += linePrice;
+lines.push("• " + item.name + " (" + pack.label + ") × " + qty + " = " + formatMoney(linePrice));
+}
+});
+});
+
+if (totalPrice === 0) {
+return "Здравствуйте! Хочу оформить заказ:";
+}
+
+lines.push("");
+lines.push("Общий вес: " + formatWeight(totalGrams));
+lines.push("Итого: " + formatMoney(totalPrice));
+return lines.join("\n");
+}
+
+function renderCartBarAndModal() {
+const pelTotals = getCategoryTotals(PELMENI);
+const varTotals = getCategoryTotals(VARENIKI);
+const totalGrams = pelTotals.grams + varTotals.grams;
+const totalPrice = pelTotals.price + varTotals.price;
+
+document.getElementById("bar-total").textContent = "Итого: " + formatMoney(totalPrice);
+document.getElementById("bar-weight").textContent = "Общий вес: " + formatWeight(totalGrams);
+
+const cartContainer = document.getElementById("cart-items");
+const rows = [];
+
+ALL_ITEMS.forEach((item) => {
+item.packs.forEach((pack) => {
+const qty = cart[getKey(item.id, pack.grams)] || 0;
+if (qty > 0) {
+rows.push(
+'<div class="cart-item">' +
+"<div>" +
+"<strong>" + item.name + "</strong><br>" +
+'<span class="muted">' + pack.label + " × " + qty + " = " + formatMoney(pack.price * qty) + "</span>" +
+"</div>" +
+'<div class="cart-controls">' +
+'<button class="btn-mini" onclick="changeQty(\'' + item.id + "', " + pack.grams + ', -1)">−</button>' +
+'<button class="btn-mini btn-add" onclick="changeQty(\'' + item.id + "', " + pack.grams + ', 1)">+</button>' +
+"</div>" +
+"</div>"
+);
+}
+});
+});
+
+cartContainer.innerHTML = rows.length ? rows.join("") : '<p class="muted">Корзина пока пуста.</p>';
+
+document.getElementById("modal-totals").innerHTML =
+"<div><strong>Общий вес:</strong> " + formatWeight(totalGrams) + "</div>" +
+"<div><strong>Сумма заказа:</strong> " + formatMoney(totalPrice) + "</div>";
+
+const message = buildOrderMessage();
+document.getElementById("tg-order-link").href =
+"https://t.me/" + TELEGRAM_HANDLE + "?text=" + encodeURIComponent(message);
+}
+
+function renderReviews() {
+const list = document.getElementById("reviews-list");
+list.innerHTML = reviews.map((r) =>
+'<div class="review-item">' +
+"<strong>" + r.author + "</strong><br>" +
+"<span>" + r.text + "</span>" +
+"</div>"
+).join("");
+}
+
+function renderAll() {
+renderCategory(PELMENI, "pelmeni-grid", "pelmeni-summary", "Пельмени");
+renderCategory(VARENIKI, "vareniki-grid", "vareniki-summary", "Вареники");
+renderCartBarAndModal();
+renderReviews();
+}
+
+document.querySelectorAll(".tab-btn").forEach((btn) => {
+btn.addEventListener("click", () => {
+document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+btn.classList.add("active");
+document.getElementById(btn.dataset.tab).classList.add("active");
+});
+});
+
+const modal = document.getElementById("cart-modal");
+document.getElementById("open-cart-btn").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("close-cart-btn").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", (e) => {
+if (e.target === modal) modal.classList.remove("open");
+});
+
+document.getElementById("clear-cart-btn").addEventListener("click", () => {
+Object.keys(cart).forEach((k) => delete cart[k]);
+renderAll();
+});
+
+document.getElementById("add-review-btn").addEventListener("click", () => {
+const author = document.getElementById("review-author").value.trim();
+const text = document.getElementById("review-text").value.trim();
+const pin = document.getElementById("review-pin").value.trim();
+const status = document.getElementById("review-status");
+
+if (pin !== REVIEW_PIN) {
+status.textContent = "Неверный PIN-код модератора.";
+return;
+}
+if (!author || !text) {
+status.textContent = "Заполните имя и текст отзыва.";
+return;
+}
+
+reviews.unshift({ author, text });
+document.getElementById("review-author").value = "";
+document.getElementById("review-text").value = "";
+document.getElementById("review-pin").value = "";
+status.textContent = "Отзыв добавлен.";
+renderReviews();
+});
+
+renderAll();
+</script>
+</body>
+</html>
